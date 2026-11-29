@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artelligence | لوحة إدارة البريفات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&family=Noto+Kufi+Arabic:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/brand/artelligence-mark-white.svg" />
+  <link rel="stylesheet" href="assets/css/artelligence-tokens.css" />
+  <link rel="stylesheet" href="assets/css/artelligence-base.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="https://ahmedissamramadan.github.io/artelligence-portal/" class="brand-lockup">
+        <img src="assets/brand/artelligence-mark-white.svg" alt="Artelligence" />
+        <span class="brand-wordmark">ARTELLIGENCE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">الاستقبال</a>
+        <a href="brief.html">نموذج البريف</a>
+        <a href="dashboard.html" class="active">لوحة الإدارة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div id="auth-view" class="card" style="max-width: 480px; margin: 0 auto;">
+        <span class="label-mono">PROTECTED ACCESS</span>
+        <h2>تسجيل دخول فريق Artelligence</h2>
+        <p>الوصول مقصور على حسابات الفريق المعتمدة فقط.</p>
+        <form id="login-form" style="margin-top: 12px;">
+          <div class="form-group">
+            <label for="login-email">البريد الإلكتروني</label>
+            <input id="login-email" type="email" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">كلمة المرور (أو اتركها فارغة لرابط الدخول السريع)</label>
+            <input id="login-password" type="password" class="form-control" />
+          </div>
+          <div class="hero-actions">
+            <button type="submit" class="btn-primary">دخول بكلمة المرور</button>
+            <button type="button" id="magic-link-btn" class="btn-outline">إرسال رابط دخول (OTP)</button>
+          </div>
+          <div id="auth-status" style="margin-top: 12px; font-size: 13px; color: #3B82F6;"></div>
+        </form>
+      </div>
+
+      <div id="dashboard-view" style="display: none;">
+        <div class="nav-wrap" style="margin-bottom: 24px;">
+          <div>
+            <span class="label-mono">LIVE SUPABASE DASHBOARD</span>
+            <h1>إدارة البريفات الاستراتيجية</h1>
+          </div>
+          <div class="hero-actions">
+            <span id="realtime-badge" class="pill" style="margin: 0;">LIVE</span>
+            <button id="logout-btn" class="btn-outline">تسجيل الخروج</button>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 28px;">
+          <div class="card"><span class="label-mono">TOTAL</span><h3 id="kpi-total">0</h3></div>
+          <div class="card"><span class="label-mono">NEW</span><h3 id="kpi-new">0</h3></div>
+          <div class="card"><span class="label-mono">REVIEWING</span><h3 id="kpi-reviewing">0</h3></div>
+          <div class="card"><span class="label-mono">QUALIFIED</span><h3 id="kpi-qualified">0</h3></div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 24px;">
+          <input id="search-input" type="text" class="form-control" placeholder="بحث بالاسم أو الشركة أو البريد..." />
+          <select id="status-filter" class="form-control">
+            <option value="all">جميع الحالات</option>
+            <option value="new">جديد (new)</option>
+            <option value="reviewing">قيد المراجعة (reviewing)</option>
+            <option value="contacted">تم التواصل (contacted)</option>
+            <option value="qualified">مؤهل (qualified)</option>
+            <option value="archived">مؤرشف (archived)</option>
+          </select>
+        </div>
+
+        <div id="briefs-list" class="grid-2" style="margin-bottom: 40px;"></div>
+
+        <div id="team-panel" class="card" style="display: none;">
+          <span class="label-mono">OWNER ONLY · TEAM ACCESS</span>
+          <h3>إدارة صلاحيات فريق Artelligence</h3>
+          <form id="add-team-form" class="grid-3" style="margin-top: 12px; align-items: end;">
+            <div class="form-group" style="margin: 0;">
+              <label for="team-email">بريد العضو الجديد</label>
+              <input id="team-email" type="email" class="form-control" required />
+            </div>
+            <div class="form-group" style="margin: 0;">
+              <label for="team-role">الصلاحية</label>
+              <select id="team-role" class="form-control">
+                <option value="member">member</option>
+                <option value="owner">owner</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary">إضافة عضو</button>
+          </form>
+          <div id="team-list" style="margin-top: 16px;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div>© 2026 Artelligence · Ahmed Issam Ramadan · VentureCycle Studio</div>
+      <div class="footer-links">
+        <a href="https://github.com/ahmedissamramadan" target="_blank">GitHub</a>
+        <a href="mailto:ahmedissam.work@gmail.com">ahmedissam.work@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/artelligence-ecosystem.js"></script>
+</body>
+</html>
